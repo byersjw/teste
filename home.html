@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford Motors - Home</title>
+    <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Ford_logo.svg/2560px-Ford_logo.svg.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fordBlue: '#00274C',
+                        fordOrange: '#E56310',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar {
+            transition: all 0.3s;
+        }
+        .sidebar-collapsed {
+            width: 80px;
+        }
+        .sidebar-collapsed .nav-text {
+            display: none;
+        }
+        .main-content {
+            transition: margin-left 0.3s;
+        }
+        .hamburger div {
+            transition: all 0.3s;
+        }
+        .hamburger.active div:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active div:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <div class="sidebar bg-fordBlue text-white flex flex-col h-full md:w-64 fixed z-10">
+        <div class="p-4 flex items-center justify-between border-b border-fordBlue">
+            <div class="flex items-center space-x-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Ford_logo.svg/2560px-Ford_logo.svg.png" alt="Ford Logo" class="h-8">
+                <span class="nav-text font-bold text-lg">Ford Motor</span>
+            </div>
+            <button id="toggleSidebar" class="hamburger md:hidden">
+                <div class="w-6 h-0.5 bg-white my-1"></div>
+                <div class="w-6 h-0.5 bg-white my-1"></div>
+                <div class="w-6 h-0.5 bg-white my-1"></div>
+            </button>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto">
+            <div class="p-4 space-y-2">
+                <a href="home.html" class="flex items-center space-x-2 p-2 rounded bg-fordOrange text-white">
+                    <i data-feather="home"></i>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="catalogo.html" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700 text-white">
+                    <i data-feather="car"></i>
+                    <span class="nav-text">Catálogo</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700 text-white">
+                    <i data-feather="settings"></i>
+                    <span class="nav-text">Configurações</span>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="p-4 border-t border-fordBlue">
+            <button id="logoutBtn" class="flex items-center space-x-2 p-2 rounded hover:bg-gray-700 text-white w-full">
+                <i data-feather="log-out"></i>
+                <span class="nav-text">Sair</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content flex-1 flex flex-col overflow-auto ml-0 md:ml-64">
+        <!-- Header -->
+        <header class="bg-white shadow-sm">
+            <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+                <h1 class="text-xl font-bold text-gray-900">Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <span id="userNameDisplay" class="text-sm text-gray-600">Bem-vindo(a)</span>
+                    <div class="w-8 h-8 rounded-full bg-fordOrange flex items-center justify-center text-white">
+                        <i data-feather="user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <main class="flex-1 overflow-y-auto">
+            <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+                <div class="px-4 py-6 sm:px-0">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                        <div class="p-6">
+                            <div class="flex flex-col md:flex-row items-center">
+                                <div class="md:w-1/2 mb-6 md:mb-0">
+                                    <h2 class="text-3xl font-bold text-fordBlue mb-4">Bem-vindo a Ford Motor!</h2>
+                                    <p class="text-gray-600 mb-6">Explore nossa linha completa de veículos Ford e descubra o modelo perfeito para você.</p>
+                                    <a href="catalogo.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-fordOrange hover:bg-fordBlue transition duration-300">
+                                        Modelos de Veículos
+                                    </a>
+                                </div>
+                                <div class="md:w-1/2">
+                                    <img src="https://s2-autoesporte.glbimg.com/S07cQBYdGVl_ITborYEb3hNbG5o=/0x0:620x413/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_cf9d035bf26b4646b105bd958f32089d/internal_photos/bs/2020/e/P/JRg3KsQZWalAo3kRLHaA/2017-02-09-1.jpg" alt="Ford Vehicles" class="rounded-lg shadow-md w-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="p-3 rounded-full bg-blue-100 text-fordBlue mr-4">
+                                        <i data-feather="award"></i>
+                                    </div>
+                                    <h3 class="text-lg font-medium text-gray-900">Qualidade Ford</h3>
+                                </div>
+                                <p class="text-gray-600">Veículos projetados com os mais altos padrões de qualidade e segurança.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="p-3 rounded-full bg-orange-100 text-fordOrange mr-4">
+                                        <i data-feather="zap"></i>
+                                    </div>
+                                    <h3 class="text-lg font-medium text-gray-900">Tecnologia</h3>
+                                </div>
+                                <p class="text-gray-600">Inovação e tecnologia para proporcionar a melhor experiência ao volante.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <div class="p-6">
+                                <div class="flex items-center mb-4">
+                                    <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                                        <i data-feather="shield"></i>
+                                    </div>
+                                    <h3 class="text-lg font-medium text-gray-900">Segurança</h3>
+                                </div>
+                                <p class="text-gray-600">Sistemas avançados para proteger você e sua família em todas as jornadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+    feather.replace();
+
+    // --- Proteção de página e Personalização ---
+    const loggedUser = JSON.parse(localStorage.getItem('loggedUser'));
+    const userNameDisplay = document.getElementById('userNameDisplay');
+
+    if (!loggedUser) {
+        // Se não houver usuário logado, redireciona para o login
+        window.location.href = 'login.html';
+    } else {
+        // Exibe o primeiro nome do usuário logado
+        if (userNameDisplay) {
+            const firstName = loggedUser.name.split(' ')[0];
+            userNameDisplay.textContent = `Bem-vindo(a), ${firstName}`;
+        }
+    }
+
+    // --- Toggle sidebar no mobile ---
+    document.getElementById('toggleSidebar').addEventListener('click', function() {
+        const sidebar = document.querySelector('.sidebar');
+        const hamburger = document.getElementById('toggleSidebar');
+        const mainContent = document.querySelector('.main-content');
+        
+        sidebar.classList.toggle('sidebar-collapsed');
+        hamburger.classList.toggle('active');
+        
+        if (sidebar.classList.contains('sidebar-collapsed')) {
+            mainContent.classList.remove('md:ml-64');
+            mainContent.classList.add('md:ml-20');
+        } else {
+            mainContent.classList.remove('md:ml-20');
+            mainContent.classList.add('md:ml-64');
+        }
+    });
+
+    // --- Logout funcional ---
+    document.getElementById('logoutBtn').addEventListener('click', function() {
+        if (confirm('Deseja realmente sair do sistema?')) {
+            localStorage.removeItem('loggedUser'); // remove sessão
+            window.location.href = 'login.html'; // volta pro login
+        }
+    });
+</script>
+</body>
+</html>

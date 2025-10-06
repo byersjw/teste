@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ford - Login</title>
+    <link rel="icon" type="image/x-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Ford_logo.svg/2560px-Ford_logo.svg.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fordBlue: '#00274C',
+                        fordOrange: '#E56310',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-ford-pattern {
+            background-image: url('https://lartbr.com.br/wp-content/uploads/2022/07/IMG_5331.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .login-card {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-ford-pattern flex items-center justify-center p-4">
+    <div class="login-card rounded-xl shadow-2xl overflow-hidden w-full max-w-md">
+        <div class="bg-fordBlue p-6 text-center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Ford_logo.svg/2560px-Ford_logo.svg.png" alt="Ford Logo" class="h-12 mx-auto">
+            <h1 class="text-white text-2xl font-bold mt-4">Boas Vindas!</h1>
+        </div>
+        
+        <div class="p-8">
+            <div id="message" class="hidden p-3 mb-4 rounded-md text-sm font-medium"></div>
+
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700">Email</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="mail" class="text-gray-400"></i>
+                        </div>
+                        <input type="text" id="username" name="username" required class="focus:ring-fordOrange focus:border-fordOrange block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 px-4 border">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Senha</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="lock" class="text-gray-400"></i>
+                        </div>
+                        <input type="password" id="password" name="password" required class="focus:ring-fordOrange focus:border-fordOrange block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 px-4 border">
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input id="terms" name="terms" type="checkbox" required class="h-4 w-4 text-fordOrange focus:ring-fordOrange border-gray-300 rounded">
+                    <label for="terms" class="ml-2 block text-sm text-gray-700">
+                        Concordo com os <a href="#" class="text-fordBlue font-medium hover:text-fordOrange terms-btn-link">Termos e Condições</a> (LGPD)
+                    </label>
+                </div>
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-fordOrange hover:bg-fordBlue transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-fordOrange">
+                        Entrar
+                    </button>
+                </div>
+
+                <div class="text-center text-sm mt-4">
+                    <p class="text-gray-600">Não tem uma conta? <a href="#" id="showRegister" class="text-fordBlue font-medium hover:text-fordOrange">Criar conta</a></p>
+                </div>
+            </form>
+
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label for="regName" class="block text-sm font-medium text-gray-700">Nome Completo</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="user" class="text-gray-400"></i>
+                        </div>
+                        <input type="text" id="regName" name="regName" required class="focus:ring-fordOrange focus:border-fordOrange block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 px-4 border">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="regEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="mail" class="text-gray-400"></i>
+                        </div>
+                        <input type="email" id="regEmail" name="regEmail" required class="focus:ring-fordOrange focus:border-fordOrange block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 px-4 border">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="regPassword" class="block text-sm font-medium text-gray-700">Senha</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="lock" class="text-gray-400"></i>
+                        </div>
+                        <input type="password" id="regPassword" name="regPassword" required class="focus:ring-fordOrange focus:border-fordOrange block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 px-4 border">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="regConfirmPassword" class="block text-sm font-medium text-gray-700">Confirmar Senha</label>
+                    <div class="mt-1 relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i data-feather="lock" class="text-gray-400"></i>
+                        </div>
+                        <input type="password" id="regConfirmPassword" name="regConfirmPassword" required class="focus:ring-fordOrange focus:border-fordOrange block w-full pl-10 sm:text-sm border-gray-300 rounded-md py-2 px-4 border">
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input id="regTerms" name="regTerms" type="checkbox" required class="h-4 w-4 text-fordOrange focus:ring-fordOrange border-gray-300 rounded">
+                    <label for="regTerms" class="ml-2 block text-sm text-gray-700">
+                        Concordo com os <a href="#" class="text-fordBlue font-medium hover:text-fordOrange terms-btn-link">Termos e Condições</a>
+                    </label>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-fordOrange hover:bg-fordBlue transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-fordOrange">
+                        Registrar
+                    </button>
+                    <button type="button" id="backToLogin" class="flex-1 justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-fordOrange">
+                        Voltar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="termsModal" class="hidden fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+        <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-2/3 lg:w-1/2 shadow-lg rounded-md bg-white">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-fordBlue">Termos e Condições - LGPD</h3>
+                <button id="closeTerms" class="text-gray-500 hover:text-fordOrange">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            <div class="overflow-y-auto max-h-96 text-sm text-gray-700">
+                <p class="mb-4">A Ford Brasil Ltda., inscrita no CNPJ/MF sob o nº 16.429.147/0001-54, com sede na Rodovia Presidente Dutra, Km 210, CEP 12239-900, São José dos Campos/SP, leva a privacidade e a proteção de dados a sério.</p>
+                
+                <h4 class="font-bold mt-4 mb-2 text-fordBlue">1. Coleta de Dados</h4>
+                <p class="mb-4">Coletamos informações pessoais como nome, e-mail, telefone e dados de veículos quando você interage conosco através deste sistema.</p>
+                
+                <h4 class="font-bold mt-4 mb-2 text-fordBlue">2. Uso dos Dados</h4>
+                <p class="mb-4">Utilizamos seus dados para: fornecer acesso ao sistema, melhorar nossos serviços, enviar comunicações relevantes sobre produtos Ford e cumprir obrigações legais.</p>
+                
+                <h4 class="font-bold mt-4 mb-2 text-fordBlue">3. Compartilhamento</h4>
+                <p class="mb-4">Seus dados podem ser compartilhados com concessionárias autorizadas Ford e parceiros de negócios, sempre com medidas de segurança adequadas.</p>
+                
+                <h4 class="font-bold mt-4 mb-2 text-fordBlue">4. Direitos do Titular</h4>
+                <p class="mb-4">Você tem direito a acessar, corrigir, excluir ou portar seus dados, além de poder revogar consentimentos através do canal ford@privacidade.com.br.</p>
+                
+                <h4 class="font-bold mt-4 mb-2 text-fordBlue">5. Medidas de Segurança</h4>
+                <p class="mb-4">Implementamos medidas técnicas e administrativas para proteger seus dados contra acessos não autorizados e situações acidentais ou ilícitas.</p>
+                
+                <p class="mt-6 text-sm">Última atualização: 01/01/2023</p>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button id="acceptTerms" class="px-4 py-2 bg-fordOrange text-white text-sm font-medium rounded-md hover:bg-fordBlue transition duration-300">
+                    Aceitar Termos
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    feather.replace();
+
+    // --- Elementos de Feedback ---
+    const messageElement = document.getElementById('message');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    
+    // --- Configuração e Funções de Utilitário ---
+    
+    const USERS_STORAGE_KEY = 'fordAppUsers';
+
+    /**
+     * Simula um "banco de dados" local no localStorage.
+     */
+    const getUsers = () => {
+        const usersJson = localStorage.getItem(USERS_STORAGE_KEY);
+        try {
+            return usersJson ? JSON.parse(usersJson) : [];
+        } catch (e) {
+            console.error("Erro ao parsear usuários do localStorage:", e);
+            return [];
+        }
+    };
+
+    /**
+     * Salva a lista de usuários no localStorage.
+     */
+    const saveUsers = (users) => {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+    };
+
+    /**
+     * Exibe uma mensagem de feedback na tela.
+     */
+    const showMessage = (text, type) => {
+        messageElement.textContent = text;
+        messageElement.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+        
+        if (type === 'success') {
+            messageElement.classList.add('bg-green-100', 'text-green-800');
+        } else if (type === 'error') {
+            messageElement.classList.add('bg-red-100', 'text-red-800');
+        }
+
+        setTimeout(() => {
+            messageElement.classList.add('hidden');
+        }, 5000);
+    };
+
+    // --- Lógica do Modal de Termos (Mantida) ---
+    document.querySelectorAll('.terms-btn-link').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('termsModal').classList.remove('hidden');
+        });
+    });
+    
+    document.getElementById('closeTerms').addEventListener('click', function() {
+        document.getElementById('termsModal').classList.add('hidden');
+    });
+    
+    document.getElementById('acceptTerms').addEventListener('click', function() {
+        document.getElementById('terms').checked = true;
+        document.getElementById('regTerms').checked = true;
+        document.getElementById('termsModal').classList.add('hidden');
+    });
+
+    // --- Lógica de Alternância de Formulários (Login/Registro) ---
+    document.getElementById('showRegister').addEventListener('click', function(e) {
+        e.preventDefault();
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        messageElement.classList.add('hidden');
+    });
+
+    document.getElementById('backToLogin').addEventListener('click', function() {
+        registerForm.classList.add('hidden');
+        loginForm.classList.remove('hidden');
+        messageElement.classList.add('hidden');
+        registerForm.reset();
+    });
+
+    // --- Lógica do Formulário de REGISTRO ---
+    registerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim();
+        const password = document.getElementById('regPassword').value;
+        const confirmPassword = document.getElementById('regConfirmPassword').value;
+        const terms = document.getElementById('regTerms').checked;
+        
+        if (!terms) {
+            showMessage('Você deve aceitar os Termos e Condições para criar uma conta.', 'error');
+            return;
+        }
+        
+        if (password.length < 6) {
+            showMessage('A senha deve ter pelo menos 6 caracteres.', 'error');
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showMessage('As senhas não coincidem. Por favor, verifique novamente.', 'error');
+            return;
+        }
+        
+        const users = getUsers();
+        
+        if (users.some(user => user.email.toLowerCase() === email.toLowerCase())) {
+            showMessage('Este email já está registrado. Tente fazer login ou use outro email.', 'error');
+            return;
+        }
+        
+        const newUser = {
+            name: name,
+            email: email,
+            password: password, 
+            id: Date.now() 
+        };
+        
+        users.push(newUser);
+        saveUsers(users);
+
+        showMessage(`Conta criada com sucesso para ${name}! Agora faça o login.`, 'success');
+        
+        document.getElementById('backToLogin').click(); 
+        document.getElementById('username').value = email;
+    });
+
+    // --- Lógica do Formulário de LOGIN (FUNCIONAL) ---
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const username = document.getElementById('username').value.trim(); // Email
+        const password = document.getElementById('password').value;
+        const terms = document.getElementById('terms').checked;
+        
+        if (!terms) {
+            showMessage('Você deve aceitar os Termos e Condições para entrar.', 'error');
+            return;
+        }
+        
+        const users = getUsers();
+        
+        const foundUser = users.find(user => 
+            user.email.toLowerCase() === username.toLowerCase() && 
+            user.password === password
+        );
+
+        if (foundUser) {
+            showMessage(`Login bem-sucedido! Bem-vindo(a), ${foundUser.name}. Redirecionando...`, 'success');
+            
+            // --- PASSO CRUCIAL: SALVAR A SESSÃO DO USUÁRIO ---
+            // Salva o objeto do usuário no localStorage com a chave 'loggedUser'
+            localStorage.setItem('loggedUser', JSON.stringify({ name: foundUser.name, email: foundUser.email, id: foundUser.id }));
+            
+            // --- REDIRECIONAMENTO PARA A HOME ---
+            setTimeout(() => {
+                window.location.href = 'home.html'; 
+            }, 1000);
+
+        } else {
+            showMessage('Email ou Senha incorretos. Tente novamente ou crie uma conta.', 'error');
+        }
+    });
+
+    // Ao carregar a página de login, verifica se o usuário já está logado e redireciona
+    window.onload = function() {
+        if (localStorage.getItem('loggedUser')) {
+            window.location.href = 'home.html';
+        }
+    };
+
+</script>
+</body>
+</html>
